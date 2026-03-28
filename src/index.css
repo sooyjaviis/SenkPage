@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+/* Reset global para evitar espacios muertos */
+html, body {
+  margin: 0;
+  padding: 0;
+  cursor: auto;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ---------------- ANIMACIONES ---------------- */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content;
+  animation: infinite-scroll 30s linear infinite;
+  will-change: transform;
+}
+
+/* ---------------- EFECTOS VISUALES ---------------- */
+
+/* Asegura que el contenedor no tenga scrollbar y aplique la máscara */
+#tecnologias {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+@keyframes infinite-scroll {
+  from { transform: translateX(0); }
+  /* Ajustado a -33.33% porque ahora tenemos 3 grupos idénticos */
+  to { transform: translateX(-33.333%); }
+}
+
+.animate-infinite-scroll {
+  display: flex;
+  width: max-content;
+  animation: infinite-scroll 40s linear infinite !important;
+  /* Evita tirones en navegadores móviles y escritorio */
+  will-change: transform;
+}
+
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none; /* Importante: que no bloquee clicks */
+}
+
+.aurora-bg span { 
+  position: absolute; 
+  width: 700px; 
+  height: 700px; 
+  border-radius: 50%; 
+  filter: blur(140px); 
+  opacity: .20; 
+  animation: auroraMove 18s infinite ease-in-out alternate;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+@keyframes auroraMove {
+  0% { transform: translate(-10%, -10%); }
+  50% { transform: translate(10%, 10%); }
+  100% { transform: translate(-10%, -10%); }
+}
+
+.aurora1 { background: #2563eb; top: -200px; left: -200px; }
+.aurora2 { background: #00d9ff; bottom: -200px; right: -200px; animation-delay: 4s; }
+.aurora3 { background: #3b82f6; top: 40%; left: 40%; animation-delay: 8s; }
+
+/* ---------------- REVEAL ON SCROLL ---------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all .9s cubic-bezier(.16, 1, .3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------------- HOVERS ---------------- */
+
+.hover-card {
+  transition: all .35s cubic-bezier(.16, 1, .3, 1);
+}
+
+.hover-card:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+.dark .glow:hover {
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+}
+/* Agrega esto a tu index.css */
+
+/* Tarjetas en modo claro: Fondo blanco sólido y borde suave */
+.card-style {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0; /* slate-200 */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* Tarjetas en modo oscuro: Fondo oscuro traslúcido */
+.dark .card-style {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+/* Hover para que no se pierdan al pasar el mouse */
+.card-style:hover {
+  border-color: #3b82f6; /* Azul Senk */
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+}
+/* --- EFECTO METÁLICO MODO CLARO --- */
+.text-metallic-light {
+  background: linear-gradient(
+    to bottom, 
+    #0f172a 20%,   /* Azul pizarra oscuro arriba */
+    #334155 60%,   /* Tono medio */
+    #94a3b8 95%    /* Brillo sutil abajo */
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+  /* Sombra sutil para dar volumen en fondo blanco */
+  filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.1));
+}
+
+/* --- FONDO MODO CLARO CON PROFUNDIDAD --- */
+body {
+  background: radial-gradient(circle at top, #f8fafc 0%, #e2e8f0 100%);
+  transition: background 0.5s ease;
+}
+
+/* Ajuste de auroras para que sean visibles pero elegantes en blanco */
+.aurora-bg span {
+  opacity: 0.15; /* Bajamos la opacidad en modo claro */
+}
+
+.dark .aurora-bg span {
+  opacity: 0.20; /* Subimos la opacidad en modo oscuro */
+}
+/* --- EFECTO METÁLICO MODO OSCURO (CORREGIDO) --- */
+.text-metallic {
+  background: linear-gradient(
+    to bottom, 
+    #ffffff 10%,   /* Blanco puro arriba */
+    #94a3b8 50%,   /* Gris acero medio */
+    #1e293b 90%    /* Casi negro al final para dar profundidad */
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline-block;
+  /* Este shadow hace que el texto resalte contra las auroras */
+  filter: drop-shadow(0 0 15px rgba(59, 130, 246, 0.2));
+}
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #1e3a8a; /* Azul oscuro */
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6; /* Azul brillante al pasar el mouse */
+}
+
+

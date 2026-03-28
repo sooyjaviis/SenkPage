@@ -1,0 +1,97 @@
+/* src/styles/animations.css */
+
+/* Fondo Aurora (Vital para que no se vea blanco) */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-bg span {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.25;
+  animation: auroraMove 18s infinite ease-in-out alternate;
+}
+
+.aurora1 { background: #2563eb; top: -200px; left: -200px; }
+.aurora2 { background: #00d9ff; bottom: -200px; right: -200px; animation-delay: 4s; }
+.aurora3 { background: #3b82f6; top: 40%; left: 40%; animation-delay: 8s; }
+
+@keyframes auroraMove {
+  0% { transform: translateX(-10%) translateY(-10%); }
+  100% { transform: translateX(10%) translateY(10%); }
+}
+
+/* Loader */
+.loader {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid #3b82f6;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Animación de aparición (Reveal) */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}/* src/styles/animations.css */
+.aurora-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora-bg span { position: absolute; width: 800px; height: 800px; border-radius: 50%; filter: blur(140px); opacity: 0.2; animation: auroraMove 20s infinite ease-in-out alternate; }
+.aurora1 { background: #2563eb; top: -200px; left: -200px; }
+.aurora2 { background: #00d9ff; bottom: -200px; right: -200px; animation-delay: 4s; }
+.aurora3 { background: #3b82f6; top: 40%; left: 30%; animation-delay: 8s; }
+
+@keyframes auroraMove { 
+  0% { transform: translate(0, 0); } 
+  100% { transform: translate(15%, 15%); } 
+}
+
+@keyframes auroraMove {
+  0% { transform: translateX(-10%) translateY(-10%); }
+  100% { transform: translateX(10%) translateY(10%); }
+}
+
+.reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease-out; }
+.reveal-visible { opacity: 1; transform: translateY(0); }
+
+/* Contenedor del Modal (Fondo oscuro) */
+.modal-overlay {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+/* Contenido de la Card */
+.modal-content {
+  transform: scale(0.9) translateY(20px);
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); /* Efecto rebote suave */
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
